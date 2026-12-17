@@ -26,4 +26,5 @@ jobs:
       destroy_dab: ${{ inputs.DESTROY_DAB || false }}
       target_env: dev
       caller_event_name: ${{ github.event_name }}
+      artifact_store_bucket: ${{ vars.ARTIFACT_STORE_BUCKET }}
     secrets: inherit

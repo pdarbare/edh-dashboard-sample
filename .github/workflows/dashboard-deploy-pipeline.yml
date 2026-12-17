@@ -52,4 +52,5 @@ jobs:
       dry_run: ${{ inputs.dry_run }}
       debug_mode: ${{ inputs.debug_mode }}
       dab_force_deploy: ${{ inputs.dab_force_deploy }}
+      artifact_store_bucket: ${{ vars.ARTIFACT_STORE_BUCKET }}
     secrets: inherit
