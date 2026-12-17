@@ -13,6 +13,11 @@ on:
         default: false
         type: boolean
 
+permissions:
+  id-token: write
+  contents: write
+  actions: read
+
 jobs:
   build:
     uses: pdarbare/edh-platform-github-action-template/.github/workflows/dashboard-build-pipeline.yml@refactor/unified-dbx-cicd

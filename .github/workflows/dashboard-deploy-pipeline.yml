@@ -36,6 +36,11 @@ on:
         type: choice
         options: ['false', 'true']
 
+permissions:
+  id-token: write
+  contents: write
+  actions: read
+
 jobs:
   deploy:
     uses: pdarbare/edh-platform-github-action-template/.github/workflows/dashboard-deploy-pipeline.yml@refactor/unified-dbx-cicd
