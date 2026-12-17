@@ -1,0 +1,7 @@
+{
+  "Shared": {
+    "domain": "deng",
+    "workflow": "edh_dashboard_sample",
+    "stg_chain_deploy": "yes"
+  }
+}

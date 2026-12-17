@@ -1,0 +1,7 @@
+{
+  "dev": "https://dbc-7b97c3c9-e0cc.cloud.databricks.com",
+  "tst": "https://dbc-7b97c3c9-e0cc.cloud.databricks.com",
+  "stg": "https://dbc-7b97c3c9-e0cc.cloud.databricks.com",
+  "prd": "https://dbc-7b97c3c9-e0cc.cloud.databricks.com",
+  "sbx": "https://dbc-7b97c3c9-e0cc.cloud.databricks.com"
+}

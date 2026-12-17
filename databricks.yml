@@ -1,0 +1,45 @@
+bundle:
+  name: edh_dashboard_sample
+
+include:
+  - resources/*.yml
+
+variables:
+  warehouse_id:
+    description: SQL warehouse used by the dashboard
+    lookup:
+      warehouse: Serverless Starter Warehouse
+
+targets:
+  local:
+    mode: development
+    default: true
+    workspace:
+      host: https://dbc-7b97c3c9-e0cc.cloud.databricks.com
+    resources:
+      dashboards:
+        hello_dashboard:
+          display_name: "[local %%%FOLDER_BRANCH_NAME%%%] hello_dashboard VERSION_TAG"
+
+  dev:
+    mode: development
+    workspace:
+      host: https://dbc-7b97c3c9-e0cc.cloud.databricks.com
+
+  tst:
+    mode: production
+    workspace:
+      host: https://dbc-7b97c3c9-e0cc.cloud.databricks.com
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
+
+  stg:
+    mode: production
+    workspace:
+      host: https://dbc-7b97c3c9-e0cc.cloud.databricks.com
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
+
+  prd:
+    mode: production
+    workspace:
+      host: https://dbc-7b97c3c9-e0cc.cloud.databricks.com
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}

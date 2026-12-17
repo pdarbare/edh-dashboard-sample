@@ -1,0 +1,66 @@
+{
+  "datasets": [
+    {
+      "name": "hello",
+      "displayName": "hello",
+      "queryLines": [
+        "SELECT 1 AS id, 'hello dashboard' AS message"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "hello_page",
+      "displayName": "Hello",
+      "layout": [
+        {
+          "widget": {
+            "name": "hello_table",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "hello",
+                  "fields": [
+                    {
+                      "name": "id",
+                      "expression": "`id`"
+                    },
+                    {
+                      "name": "message",
+                      "expression": "`message`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 1,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "id",
+                    "displayName": "id"
+                  },
+                  {
+                    "fieldName": "message",
+                    "displayName": "message"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS"
+    }
+  ]
+}

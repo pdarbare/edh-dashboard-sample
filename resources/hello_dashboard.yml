@@ -1,0 +1,9 @@
+resources:
+  dashboards:
+    hello_dashboard:
+      display_name: hello_dashboard
+      warehouse_id: ${var.warehouse_id}
+      file_path: ../src/hello_dashboard.lvdash.json
+      dataset_catalog: samples
+      dataset_schema: nyctaxi
+      embed_credentials: true

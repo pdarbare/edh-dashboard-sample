@@ -1,0 +1,12 @@
+.databricks/
+.databricks-login.json
+tmp/
+tmp_exec/
+.scanner/
+.scannerwork/
+.sonar/
+sonar-issues.json
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
