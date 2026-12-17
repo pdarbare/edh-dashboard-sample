@@ -17,7 +17,7 @@ jobs:
   build:
     uses: pdarbare/edh-platform-github-action-template/.github/workflows/dashboard-build-pipeline.yml@refactor/unified-dbx-cicd
     with:
-      runner: org-arc-runner-set
+      runner: ubuntu-latest
       destroy_dab: ${{ inputs.DESTROY_DAB || false }}
       target_env: dev
       caller_event_name: ${{ github.event_name }}

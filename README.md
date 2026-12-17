@@ -17,15 +17,16 @@ The callers use `dashboard-build-pipeline.yml` and `dashboard-deploy-pipeline.ym
 ## First GitHub setup
 
 1. Push this repository to GitHub.
-2. Allow this repository to call the private template repository.
+2. Allow this repository to call the template repository.
 3. Add secrets:
    - `EDH_DBXWF_DENG_DEV_CLIENT_ID`
    - `EDH_DBXWF_DENG_DEV_CLIENT_SECRET`
    - matching secrets for `TST`, `STG`, `PRD`, and `SBX` when those environments are used
    - `EDH_SONAR_TOKEN`
-   - `EDH_ARTIFACT_AWS_DENG_ROLE_ARN`
+   - `EDH_ARTIFACT_AWS_DENG_ROLE_ARN` when publishing artifacts to S3
 4. Create GitHub environments `dev`, `tst`, `stg`, `prd`, `sbx`, and `prd-approver`.
-5. Confirm the runner set `org-arc-runner-set` can run jobs.
+5. Set Actions variables `SONAR_HOST_URL` and `SONAR_ORGANIZATION` for SonarQube Cloud.
+6. This sample currently uses `ubuntu-latest`. Enterprise callers keep `org-arc-runner-set`.
 
 Replace the workspace URLs in `databricks.yml` and `cicd/pipelines/databricksHosts.json` before using a different workspace. Replace the warehouse name if `Serverless Starter Warehouse` does not exist there.
 
