@@ -1,0 +1,23 @@
+name: Back merge
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [release/**, main]
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+jobs:
+  back-merge:
+    if: github.event.pull_request.merged == true
+    uses: pdarbare/edh-platform-github-action-template/.github/workflows/back-merge-pipeline.yml@refactor/unified-dbx-cicd
+    with:
+      runner: ubuntu-latest
+      head_ref: ${{ github.event.pull_request.head.ref }}
+      base_ref: ${{ github.event.pull_request.base.ref }}
+      merge_sha: ${{ github.event.pull_request.merge_commit_sha }}
+      build_workflow: Build
+    secrets: inherit
