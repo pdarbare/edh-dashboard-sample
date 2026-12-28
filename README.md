@@ -44,3 +44,5 @@ Replace the workspace URLs in `databricks.yml` and `cicd/pipelines/databricksHos
 A merged `bugfix/*` pull request into `release/*` back-merges that release branch into `develop`. A merged `hotfix/*` pull request into `main` back-merges `main` into `develop` and into each open `release/*` branch. A conflict leaves the back-merge pull request open and fails **Back merge**.
 
 Manual deploy: **Actions** → **Deploy** → **Run workflow**. DEV deploys from `develop`, TST and STG from `release/*`, and PRD from `main`.
+
+Back-merge verification note.
