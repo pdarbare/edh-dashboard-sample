@@ -49,3 +49,5 @@ Manual deploy: **Actions** → **Deploy** → **Run workflow**. DEV deploys from
 Manual rollback: **Actions** → **Rollback** → **Run workflow** from the same branch that owns the environment. Leave `rollback_to` empty to restore the previous successful deployment. Rollback redeploys that published artifact and opens a revert pull request. It does not rebuild the dashboard.
 
 Back-merge verification note.
+
+Rollback verification note.
