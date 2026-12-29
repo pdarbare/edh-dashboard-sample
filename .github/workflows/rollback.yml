@@ -1,0 +1,40 @@
+name: Rollback
+
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        required: false
+        default: ubuntu-latest
+        type: string
+      target_env:
+        required: true
+        default: dev
+        type: choice
+        options: [dev, tst, stg, prd, sbx]
+      rollback_to:
+        required: false
+        default: ''
+        type: string
+      dry_run:
+        required: false
+        default: 'false'
+        type: choice
+        options: ['false', 'true']
+
+permissions:
+  id-token: write
+  contents: write
+  pull-requests: write
+  actions: read
+
+jobs:
+  rollback:
+    uses: pdarbare/edh-platform-github-action-template/.github/workflows/dashboard-rollback-pipeline.yml@refactor/unified-dbx-cicd
+    with:
+      runner: ${{ inputs.runner }}
+      target_env: ${{ inputs.target_env }}
+      rollback_to: ${{ inputs.rollback_to }}
+      dry_run: ${{ inputs.dry_run }}
+      artifact_store_bucket: ${{ vars.ARTIFACT_STORE_BUCKET }}
+    secrets: inherit
